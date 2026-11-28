@@ -1,0 +1,7 @@
+import {readdir,writeFile,readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+async function walk(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=`${dir}/${e.name}`;if(e.isDirectory())out.push(...await walk(p));else out.push(p)}return out}
+const files=['./','index.html','favicon.svg',...await walk('src'),...await walk('vendor'),'data/gochon.json','data/README.md'];
+const hash=createHash('sha256');for(const f of files.filter(f=>f!=='./'))hash.update(await readFile(f));const version=hash.digest('hex').slice(0,12);
+await writeFile('sw.js',`// 자동 생성: node scripts/generate-sw.mjs\nconst CACHE='gochon-${version}';\nconst ASSETS=${JSON.stringify(files)};\nself.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));\nself.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gochon-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));\nself.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith((async()=>{if(e.request.mode==='navigate'){try{return await fetch(e.request)}catch{return await caches.match('./')}}const cache=await caches.open(CACHE);return (await cache.match(e.request,{ignoreSearch:true}))||fetch(e.request)})())});\n`);
+console.log(`오프라인 캐시 ${version}: ${files.length}개 파일`);

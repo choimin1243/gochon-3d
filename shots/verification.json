@@ -1,0 +1,84 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "date": "2026-11-28T12:45:20.239Z",
+  "checks": [
+    "실제 지도 데이터 로드",
+    "낮·노을·밤 전환과 상공 렌더",
+    "WASD 보행 이동",
+    "차량 가속·주행",
+    "상공 상승",
+    "마우스 드래그 회전",
+    "아라뱃길·한강 이동",
+    "건물·수면 이동 제한",
+    "조작 안내 열기·닫기",
+    "네트워크 차단 후 새로고침 성공",
+    "태블릿 터치 조이스틱 이동",
+    "모바일 반응형 가로 넘침 없음",
+    "콘솔 오류·HTTP 실패·외부 런타임 요청 0개"
+  ],
+  "screenshots": [
+    "shots/day-aerial.png",
+    "shots/sunset-aerial.png",
+    "shots/night-aerial.png",
+    "shots/day-ground.png",
+    "shots/night-drive.png",
+    "shots/sunset-ara.png",
+    "shots/day-han.png",
+    "shots/tablet-ground.png",
+    "shots/mobile-ground.png"
+  ],
+  "performance": [
+    {
+      "view": "day-aerial",
+      "fps": [
+        76,
+        79,
+        67
+      ],
+      "render": {
+        "calls": 476,
+        "triangles": 314357,
+        "geometries": 404,
+        "textures": 30
+      }
+    },
+    {
+      "view": "sunset-aerial",
+      "fps": [
+        75,
+        72,
+        69
+      ],
+      "render": {
+        "calls": 1021,
+        "triangles": 733089,
+        "geometries": 404,
+        "textures": 30
+      }
+    },
+    {
+      "view": "night-aerial",
+      "fps": [
+        74,
+        74,
+        71
+      ],
+      "render": {
+        "calls": 475,
+        "triangles": 314345,
+        "geometries": 405,
+        "textures": 30
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "external": [],
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "stats": {
+    "buildings": 1524,
+    "trees": 11018,
+    "roads": 1324
+  },
+  "passed": true
+}

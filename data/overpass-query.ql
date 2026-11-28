@@ -1,0 +1,20 @@
+[out:json][timeout:180];
+rel["boundary"="administrative"]["name"="고촌읍"]->.boundary;
+.boundary map_to_area -> .gochon;
+(
+  .boundary;
+  way(area.gochon)["building"];
+  way(area.gochon)["highway"];
+  way(area.gochon)["water"];
+  way(area.gochon)["waterway"];
+  way(area.gochon)["natural"];
+  way(area.gochon)["landuse"];
+  way(area.gochon)["leisure"];
+  way(area.gochon)["railway"];
+  rel(area.gochon)["building"];
+  rel(area.gochon)["landuse"];
+  node(area.gochon)["railway"="station"];
+  way["natural"="water"](37.56,126.71,37.66,126.85);
+  rel["natural"="water"](37.56,126.71,37.66,126.85);
+);
+out body geom;
