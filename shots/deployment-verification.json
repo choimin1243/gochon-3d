@@ -1,0 +1,23 @@
+{
+  "url": "https://choimin1243.github.io/gochon-3d/",
+  "date": "2026-11-28T12:48:01.301Z",
+  "errors": [],
+  "httpFailures": [],
+  "checks": [
+    "공개 주소 HTTP 200 및 실제 3D 장면 로드",
+    "배포본 낮·밤·노을 전환",
+    "배포본 드라이브·상공 전환",
+    "배포본 캐시 완료 후 네트워크 차단·새로고침 성공"
+  ],
+  "httpStatus": 200,
+  "stats": {
+    "buildings": 1524,
+    "trees": 11018,
+    "roads": 1324
+  },
+  "screenshot": "shots/deployed.png",
+  "cache": [
+    "gochon-3029ef0fa818"
+  ],
+  "passed": true
+}
